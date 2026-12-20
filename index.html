@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damok Foods — IQF fruit and vegetables from Egypt</title>
+<link rel="preload" as="image" href="assets/hero-2000.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="mark" href="#top">
+    <span class="mark-d">D</span>
+    <span class="mark-t">Damok Foods</span>
+  </a>
+  <nav class="nav" id="nav"></nav>
+  <div class="bar-r">
+    <button class="lang" id="langToggle" type="button">AR</button>
+    <a class="cta" href="#rfq" data-i18n="nav.rfq">Request a quote</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img class="hero-img" src="assets/hero-2000.webp" srcset="assets/hero-900.webp 900w, assets/hero-2000.webp 2000w"
+         sizes="100vw" alt="" aria-hidden="true">
+    <div class="hero-scrim"></div>
+    <div class="hero-in">
+      <p class="kicker" data-i18n="hero.kicker">Damok Foods — Egypt</p>
+      <h1 data-i18n="hero.h1">Frozen at the field.<br>Shipped on spec.</h1>
+      <p class="hero-sub" data-i18n="hero.sub">IQF fruit and vegetables from Egypt, for importers, distributors and food manufacturers.</p>
+    </div>
+    <dl class="hero-facts">
+      <div><dt data-i18n="hero.f1k">Origin</dt><dd data-i18n="hero.f1v">Egypt</dd></div>
+      <div><dt data-i18n="hero.f2k">Method</dt><dd data-i18n="hero.f2v">IQF</dd></div>
+      <div><dt data-i18n="hero.f3k">Supply</dt><dd data-i18n="hero.f3v">Export &amp; private label</dd></div>
+    </dl>
+    <p class="credit" data-i18n="credit.photo">Illustrative photography</p>
+  </section>
+
+  <section class="intro wrap">
+    <p class="statement" data-i18n="intro.statement">One partner from the field to the reefer.</p>
+    <div class="intro-body">
+      <p data-i18n="intro.p1">Damok Foods sources fruit and vegetables in Egypt, freezes them individually, and ships them to buyers who need the same specification held, lot after lot.</p>
+      <p class="muted" data-i18n="intro.p2">Five lines today. Each order is quoted with its own specification, packing and shipping documents.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="range">
+    <header class="head">
+      <span class="num">01</span>
+      <h2 data-i18n="range.h2">The range</h2>
+      <p class="head-note" data-i18n="range.note">Product forms below. Calibres, packing and codes are confirmed on the quotation.</p>
+    </header>
+    <div class="table" id="rangeTable"></div>
+  </section>
+
+
+  <section class="band">
+    <img src="assets/frozen-1600.webp" srcset="assets/frozen-900.webp 900w, assets/frozen-1600.webp 1600w" sizes="100vw" alt="" aria-hidden="true" loading="lazy">
+    <p class="credit" data-i18n="credit.photo">Illustrative photography</p>
+  </section>
+
+  <section class="journey" id="process">
+    <div class="journey-stick">
+      <div class="shots" id="shots"></div>
+      <div class="veil"></div>
+
+      <div class="journey-top">
+        <span class="num num-light">02</span>
+        <h2 class="journey-h" data-i18n="journey.h2">Seven steps.<br>One accountable partner.</h2>
+      </div>
+
+      <div class="stage" id="stage">
+        <span class="stage-n" id="stageNum">01</span>
+        <h3 class="stage-t" id="stageName"></h3>
+        <p class="stage-d" id="stageDesc"></p>
+      </div>
+
+      <div class="journey-foot">
+        <div class="rail"><span class="rail-fill" id="railFill"></span></div>
+        <span class="rail-count"><b id="railNow">01</b> / 07</span>
+      </div>
+      <p class="credit credit-dark" data-i18n="credit.photo">Illustrative photography</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="quality">
+    <header class="head">
+      <span class="num">03</span>
+      <h2 data-i18n="quality.h2">What travels with the order</h2>
+      <p class="head-note" data-i18n="quality.note">Tell us the destination market and we confirm what applies.</p>
+    </header>
+    <ul class="quality" id="qualityList"></ul>
+  </section>
+
+  <section class="section wrap" id="rfq">
+    <header class="head">
+      <span class="num">04</span>
+      <h2 data-i18n="rfq.h2">Request a quote</h2>
+      <p class="head-note" data-i18n="rfq.note">Product, volume, destination. We come back with specification, packing and price.</p>
+    </header>
+    <form class="form" id="rfqForm" novalidate>
+      <label class="f"><span data-i18n="rfq.company">Company</span><input name="company" autocomplete="organization"></label>
+      <label class="f"><span data-i18n="rfq.name">Contact name</span><input name="name" autocomplete="name"></label>
+      <label class="f"><span data-i18n="rfq.email">Email</span><input name="email" type="email" autocomplete="email"></label>
+      <label class="f"><span data-i18n="rfq.market">Destination market</span><input name="market"></label>
+      <label class="f"><span data-i18n="rfq.product">Product</span><select name="product" id="productSelect"></select></label>
+      <label class="f"><span data-i18n="rfq.volume">Volume per month</span><input name="volume"></label>
+      <label class="f f-wide"><span data-i18n="rfq.notes">Notes</span><textarea name="notes" rows="3"></textarea></label>
+      <div class="f f-wide form-foot">
+        <button class="btn" type="submit" data-i18n="rfq.send">Send RFQ</button>
+        <p class="form-note" id="formNote" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <span class="foot-mark">Damok Foods</span>
+  <span class="foot-mid" data-i18n="foot.mid">IQF fruit and vegetables — Egypt</span>
+  <span class="foot-credit" data-i18n="foot.credit">Illustrative photography from Pexels</span>
+  <span class="foot-year">© 2026</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
