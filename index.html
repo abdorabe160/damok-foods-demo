@@ -1,129 +1,188 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Damok Foods — IQF fruit and vegetables from Egypt</title>
-<link rel="preload" as="image" href="assets/hero-2000.webp">
+<title>DAMOK FOODS — رحلة الفراولة المجمدة</title>
+<meta name="description" content="ديمو لموقع مُصدّر فراولة مجمدة (IQF): رحلة الفراولة من الحقل إلى الكونتينر في سبع مراحل.">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="bar" id="bar">
-  <a class="mark" href="#top">
-    <span class="mark-d">D</span>
-    <span class="mark-t">Damok Foods</span>
+<!-- preloader -->
+<div class="veil" id="veil" aria-hidden="true">
+  <svg class="veil-mark" viewBox="0 0 40 48" fill="none" aria-hidden="true">
+    <path d="M20 46c-7 0-13-5-13-12 0-8 7-14 13-14s13 6 13 14c0 7-6 12-13 12Z" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M20 20V8m0 0c-3-4-7-5-11-5 1 4 4 7 8 8m3-3c3-4 7-5 11-5-1 4-4 7-8 8" stroke="currentColor" stroke-width="1.2"/>
+  </svg>
+  <span class="veil-word">DAMOK</span>
+  <span class="veil-line"><i></i></span>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Damok Foods">
+    <svg class="brand-mark" viewBox="0 0 40 48" fill="none" aria-hidden="true">
+      <path d="M20 46c-7 0-13-5-13-12 0-8 7-14 13-14s13 6 13 14c0 7-6 12-13 12Z" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M20 20V8m0 0c-3-4-7-5-11-5 1 4 4 7 8 8m3-3c3-4 7-5 11-5-1 4-4 7-8 8" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M14 34h12M17 29h6" stroke="currentColor" stroke-width="1.1"/>
+    </svg>
+    <span class="brand-name">Damok Foods</span>
   </a>
-  <nav class="nav" id="nav"></nav>
-  <div class="bar-r">
-    <button class="lang" id="langToggle" type="button">AR</button>
-    <a class="cta" href="#rfq" data-i18n="nav.rfq">Request a quote</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#journey" data-en="The journey" data-ar="الرحلة">الرحلة</a>
+    <a href="#range" data-en="The range" data-ar="المنتجات">المنتجات</a>
+    <a href="#quality" data-en="Quality" data-ar="الجودة">الجودة</a>
+  </nav>
+  <div class="header-right">
+    <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="lang-on">EN</span><span class="lang-sep">/</span><span class="lang-off">ع</span></button>
+    <a class="cta-mini" href="#contact" data-en="Request a quote" data-ar="اطلب عرض سعر">اطلب عرض سعر</a>
   </div>
 </header>
 
 <main id="top">
 
-  <section class="hero">
-    <img class="hero-img" src="assets/hero-2000.webp" srcset="assets/hero-900.webp 900w, assets/hero-2000.webp 2000w"
-         sizes="100vw" alt="" aria-hidden="true">
-    <div class="hero-scrim"></div>
-    <div class="hero-in">
-      <p class="kicker" data-i18n="hero.kicker">Damok Foods — Egypt</p>
-      <h1 data-i18n="hero.h1">Frozen at the field.<br>Shipped on spec.</h1>
-      <p class="hero-sub" data-i18n="hero.sub">IQF fruit and vegetables from Egypt, for importers, distributors and food manufacturers.</p>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal><i></i><span data-en="IQF strawberry · Egypt" data-ar="فراولة مجمدة IQF · مصر">فراولة مجمدة IQF · مصر</span></p>
+      <h1 class="hero-title" data-reveal>
+        <span data-en="From the field" data-ar="من الحقل">من الحقل</span>
+        <span data-en="to the container." data-ar="إلى الكونتينر.">إلى الكونتينر.</span>
+      </h1>
+      <p class="hero-lead" data-reveal data-en="Seven steps, one cold chain. Scroll to walk the fruit from the plant to the pallet — or drag the picture and look closer."
+         data-ar="سبع مراحل، وسلسلة تبريد واحدة. انزل بالصفحة تمشي مع الفراولة من الشتلة لحد الطبليّة — أو اسحب الصورة وقرّب.">
+        سبع مراحل، وسلسلة تبريد واحدة. انزل بالصفحة تمشي مع الفراولة من الشتلة لحد الطبليّة — أو اسحب الصورة وقرّب.
+      </p>
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn-solid" href="#contact" data-magnet data-en="Request a quote" data-ar="اطلب عرض سعر">اطلب عرض سعر</a>
+        <a class="btn btn-ghost" href="#journey" data-magnet data-en="See the journey" data-ar="شوف الرحلة">شوف الرحلة</a>
+      </div>
+      <p class="hero-note" data-en="Demo site · illustrative photography" data-ar="موقع ديمو · صور توضيحية">موقع ديمو · صور توضيحية</p>
     </div>
-    <dl class="hero-facts">
-      <div><dt data-i18n="hero.f1k">Origin</dt><dd data-i18n="hero.f1v">Egypt</dd></div>
-      <div><dt data-i18n="hero.f2k">Method</dt><dd data-i18n="hero.f2v">IQF</dd></div>
-      <div><dt data-i18n="hero.f3k">Supply</dt><dd data-i18n="hero.f3v">Export &amp; private label</dd></div>
-    </dl>
-    <p class="credit" data-i18n="credit.photo">Illustrative photography</p>
-  </section>
 
-  <section class="intro wrap">
-    <p class="statement" data-i18n="intro.statement">One partner from the field to the reefer.</p>
-    <div class="intro-body">
-      <p data-i18n="intro.p1">Damok Foods sources fruit and vegetables in Egypt, freezes them individually, and ships them to buyers who need the same specification held, lot after lot.</p>
-      <p class="muted" data-i18n="intro.p2">Five lines today. Each order is quoted with its own specification, packing and shipping documents.</p>
+    <div class="hero-media" data-tilt data-drag data-drag-label="اسحب">
+      <img class="hero-img" src="assets/harvest-1600.webp" alt="فراولة مقطوفة في سطول" width="1600" height="1066">
+      <div class="hero-veil"></div>
+      <div class="hero-3d" id="hero3d" hidden>
+        <canvas id="hero3d-canvas"></canvas>
+        <span class="hero-3d-hint" data-en="Drag to turn" data-ar="اسحب للفّ">اسحب للفّ</span>
+      </div>
+      <figcaption class="hero-cap" data-en="Illustrative photography" data-ar="صور توضيحية">صور توضيحية</figcaption>
     </div>
+
+    <div class="scroll-cue"><span data-en="Scroll" data-ar="انزل">انزل</span><i></i></div>
   </section>
 
-  <section class="section wrap" id="range">
-    <header class="head">
-      <span class="num">01</span>
-      <h2 data-i18n="range.h2">The range</h2>
-      <p class="head-note" data-i18n="range.note">Product forms below. Calibres, packing and codes are confirmed on the quotation.</p>
-    </header>
-    <div class="table" id="rangeTable"></div>
-  </section>
+  <!-- ============ JOURNEY (sticky, scroll + drag scrub) ============ -->
+  <section class="journey" id="journey" aria-label="Strawberry journey">
+    <div class="pin" id="pin">
+      <div class="stage-photos" id="stagePhotos"></div>
+      <div class="stage-shade"></div>
 
-
-  <section class="band">
-    <img src="assets/frozen-1600.webp" srcset="assets/frozen-900.webp 900w, assets/frozen-1600.webp 1600w" sizes="100vw" alt="" aria-hidden="true" loading="lazy">
-    <p class="credit" data-i18n="credit.photo">Illustrative photography</p>
-  </section>
-
-  <section class="journey" id="process">
-    <div class="journey-stick">
-      <div class="shots" id="shots"></div>
-      <div class="veil"></div>
-
-      <div class="journey-top">
-        <span class="num num-light">02</span>
-        <h2 class="journey-h" data-i18n="journey.h2">Seven steps.<br>One accountable partner.</h2>
+      <div class="stage-copy">
+        <div class="stage-index"><span id="stageNow">01</span><i></i><span id="stageTotal">07</span></div>
+        <p class="stage-kicker" id="stageKicker"></p>
+        <h2 class="stage-title" id="stageTitle"></h2>
+        <p class="stage-desc" id="stageDesc"></p>
+        <div class="stage-meta">
+          <span class="stage-temp" id="stageTemp"></span>
+          <span class="stage-count"><span id="stageCount">01</span> / 07</span>
+        </div>
       </div>
 
-      <div class="stage" id="stage">
-        <span class="stage-n" id="stageNum">01</span>
-        <h3 class="stage-t" id="stageName"></h3>
-        <p class="stage-d" id="stageDesc"></p>
+      <ol class="rail" id="rail" aria-label="Stages"></ol>
+
+      <div class="stage-hint">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span data-en="Drag to scrub" data-ar="اسحب تنقّل">اسحب تنقّل</span>
       </div>
 
-      <div class="journey-foot">
-        <div class="rail"><span class="rail-fill" id="railFill"></span></div>
-        <span class="rail-count"><b id="railNow">01</b> / 07</span>
-      </div>
-      <p class="credit credit-dark" data-i18n="credit.photo">Illustrative photography</p>
+      <div class="stage-progress"><i id="stageBar"></i></div>
     </div>
   </section>
 
-  <section class="section wrap" id="quality">
-    <header class="head">
-      <span class="num">03</span>
-      <h2 data-i18n="quality.h2">What travels with the order</h2>
-      <p class="head-note" data-i18n="quality.note">Tell us the destination market and we confirm what applies.</p>
-    </header>
-    <ul class="quality" id="qualityList"></ul>
+  <!-- ============ STRIP ============ -->
+  <section class="strip-wrap" id="strip-wrap">
+    <div class="strip-head">
+      <p class="eyebrow" data-reveal><i></i><span data-en="Seven frames" data-ar="سبع لقطات">سبع لقطات</span></p>
+      <h2 class="section-title" data-reveal data-en="The whole chain, in one drag." data-ar="السلسلة كلها، بسحبة واحدة.">السلسلة كلها، بسحبة واحدة.</h2>
+      <p class="section-lead" data-reveal data-en="A strip of the same seven photographs. Drag it sideways, or tap a frame to jump to that step."
+         data-ar="شريط فيه نفس السبع صور. اسحبه بالعرض، أو دوس على لقطة تنقلك للمرحلة.">شريط فيه نفس السبع صور. اسحبه بالعرض، أو دوس على لقطة تنقلك للمرحلة.</p>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Stage filmstrip"></div>
+    <div class="strip-hint"><span data-en="Drag sideways" data-ar="اسحب بالعرض">اسحب بالعرض</span><i></i></div>
   </section>
 
-  <section class="section wrap" id="rfq">
-    <header class="head">
-      <span class="num">04</span>
-      <h2 data-i18n="rfq.h2">Request a quote</h2>
-      <p class="head-note" data-i18n="rfq.note">Product, volume, destination. We come back with specification, packing and price.</p>
-    </header>
-    <form class="form" id="rfqForm" novalidate>
-      <label class="f"><span data-i18n="rfq.company">Company</span><input name="company" autocomplete="organization"></label>
-      <label class="f"><span data-i18n="rfq.name">Contact name</span><input name="name" autocomplete="name"></label>
-      <label class="f"><span data-i18n="rfq.email">Email</span><input name="email" type="email" autocomplete="email"></label>
-      <label class="f"><span data-i18n="rfq.market">Destination market</span><input name="market"></label>
-      <label class="f"><span data-i18n="rfq.product">Product</span><select name="product" id="productSelect"></select></label>
-      <label class="f"><span data-i18n="rfq.volume">Volume per month</span><input name="volume"></label>
-      <label class="f f-wide"><span data-i18n="rfq.notes">Notes</span><textarea name="notes" rows="3"></textarea></label>
-      <div class="f f-wide form-foot">
-        <button class="btn" type="submit" data-i18n="rfq.send">Send RFQ</button>
-        <p class="form-note" id="formNote" role="status"></p>
+  <!-- ============ RANGE ============ -->
+  <section class="range" id="range">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal><i></i><span data-en="The range" data-ar="المنتجات">المنتجات</span></p>
+      <h2 class="section-title" data-reveal data-en="Frozen at the field. Shipped on spec." data-ar="تجميد عند الحقل. وشحن على المواصفة.">تجميد عند الحقل. وشحن على المواصفة.</h2>
+    </div>
+    <div class="range-table" id="rangeTable"></div>
+    <p class="range-note" data-reveal data-en="Placeholder lines: form and calibre are set per order, and nothing here is a claim about Damok Foods' real range."
+       data-ar="بنود مؤقتة للتصميم: الشكل والمقاس بيتحددوا في الطلب، ومفيش هنا أي ادعاء عن منتجات Damok الحقيقية.">
+      بنود مؤقتة للتصميم: الشكل والمقاس بيتحددوا في الطلب، ومفيش هنا أي ادعاء عن منتجات Damok الحقيقية.
+    </p>
+  </section>
+
+  <!-- ============ QUALITY / COLD CHAIN ============ -->
+  <section class="quality" id="quality">
+    <div class="quality-copy">
+      <p class="eyebrow" data-reveal><i></i><span data-en="Cold chain" data-ar="سلسلة التبريد">سلسلة التبريد</span></p>
+      <h2 class="section-title" data-reveal data-en="The temperature never blinks." data-ar="الحرارة ما بتغمضش.">الحرارة ما بتغمضش.</h2>
+      <p class="section-lead" data-reveal data-en="Frozen at the end of the line, held in the cold store, loaded still frozen. The gauge below is where the fruit sits from step five onwards."
+         data-ar="تجميد في آخر الخط، تخزين في المخزن المبرد، وتحميل وهي مجمدة. المؤشر تحت بيوضّح فين بتقعد الفراولة من المرحلة الخامسة وطالع.">
+        تجميد في آخر الخط، تخزين في المخزن المبرد، وتحميل وهي مجمدة. المؤشر تحت بيوضّح فين بتقعد الفراولة من المرحلة الخامسة وطالع.
+      </p>
+    </div>
+    <div class="gauge" data-reveal>
+      <div class="gauge-top"><span class="gauge-value">−18<small>°C</small></span><span class="gauge-label" data-en="Holding temperature" data-ar="حرارة التخزين">حرارة التخزين</span></div>
+      <div class="gauge-track">
+        <div class="gauge-fill" id="gaugeFill"></div>
+        <div class="gauge-mark" id="gaugeMark"><i></i><span>−18°</span></div>
       </div>
+      <div class="gauge-scale"><span>0°</span><span>−10°</span><span>−20°</span><span>−30°</span></div>
+      <p class="gauge-note" data-en="Illustrative only — a real spec sheet carries the numbers." data-ar="توضيحي فقط — الأرقام الحقيقية بتبقى في ورقة المواصفات.">توضيحي فقط — الأرقام الحقيقية بتبقى في ورقة المواصفات.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <p class="eyebrow center" data-reveal><i></i><span data-en="Request a quote" data-ar="عرض سعر">عرض سعر</span></p>
+    <h2 class="contact-title" data-reveal data-en="Tell us the spec. We'll do the rest." data-ar="قولنا المواصفة. وإحنا نعمل الباقي.">قولنا المواصفة. وإحنا نعمل الباقي.</h2>
+    <form class="rfq" id="rfq" data-reveal>
+      <div class="field"><label for="f-name" data-en="Name" data-ar="الاسم">الاسم</label><input id="f-name" name="name" autocomplete="name"></div>
+      <div class="field"><label for="f-co" data-en="Company" data-ar="الشركة">الشركة</label><input id="f-co" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="f-prod" data-en="Product" data-ar="المنتج">المنتج</label>
+        <select id="f-prod" name="product">
+          <option data-en="Whole frozen" data-ar="مجمدة كاملة">مجمدة كاملة</option>
+          <option data-en="Halves" data-ar="أنصاف">أنصاف</option>
+          <option data-en="Slices" data-ar="شرائح">شرائح</option>
+          <option data-en="Other" data-ar="أخرى">أخرى</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-qty" data-en="Quantity" data-ar="الكمية">الكمية</label><input id="f-qty" name="qty" inputmode="numeric" placeholder="—"></div>
+      <div class="field field-wide"><label for="f-msg" data-en="Message" data-ar="رسالة">رسالة</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+      <button class="btn btn-solid btn-wide" type="submit" data-magnet data-en="Send the request" data-ar="ابعت الطلب">ابعت الطلب</button>
+      <p class="rfq-note" id="rfqNote" data-en="Demo form — it sends nothing and stores nothing." data-ar="فورم ديمو — مش بيبعت ولا بيحفظ أي حاجة.">فورم ديمو — مش بيبعت ولا بيحفظ أي حاجة.</p>
     </form>
   </section>
-
 </main>
 
-<footer class="foot wrap">
-  <span class="foot-mark">Damok Foods</span>
-  <span class="foot-mid" data-i18n="foot.mid">IQF fruit and vegetables — Egypt</span>
-  <span class="foot-credit" data-i18n="foot.credit">Illustrative photography from Pexels</span>
-  <span class="foot-year">© 2026</span>
+<footer class="site-footer">
+  <div class="foot-top">
+    <span class="brand-name">Damok Foods</span>
+    <span class="foot-line"></span>
+    <span data-en="Demo site built for a pitch" data-ar="موقع ديمو معمول لعرض">موقع ديمو معمول لعرض</span>
+  </div>
+  <p class="foot-credits" data-en="Photography: free stock (Pexels licence), illustrative only — not Damok Foods' own product or facilities. 3D strawberry: CC0 model from tevy.dev, adapted. No company facts, certifications, volumes or prices are claimed anywhere on this page."
+     data-ar="الصور: صور مجانية (رخصة Pexels) للتوضيح فقط — مش منتجات أو مصانع Damok الحقيقية. مجسم الفراولة: موديل CC0 من tevy.dev بعد تعديل. مفيش أي حقائق عن الشركة أو شهادات أو كميات أو أسعار في الصفحة.">
+    الصور: صور مجانية (رخصة Pexels) للتوضيح فقط — مش منتجات أو مصانع Damok الحقيقية. مجسم الفراولة: موديل CC0 من tevy.dev بعد تعديل. مفيش أي حقائق عن الشركة أو شهادات أو كميات أو أسعار في الصفحة.
+  </p>
 </footer>
 
 <script src="app.js"></script>
