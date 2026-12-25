@@ -53,17 +53,6 @@ const RANGE = [
   { en: { name: 'Frozen Vegetables', form: 'IQF · mixed', spec: 'On request' }, ar: { name: 'خضار مجمدة', form: 'مشكل · IQF', spec: 'عند الطلب' } }
 ];
 
-/* what floats around the berry, stage by stage */
-const STAGE_BITS = [
-  ['leaf', 'mote', 'leaf', 'leaf', 'mote', 'leaf', 'mote'],                  // 0 sourcing
-  ['leaf', 'leaf', 'mote', 'leaf', 'mote', 'leaf', 'leaf'],                  // 1 harvesting
-  ['drop', 'drop', 'drop', 'drop', 'drop', 'drop', 'drop', 'drop', 'drop'],  // 2 processing
-  ['drop', 'drop', 'drop', 'drop', 'drop', 'drop'],                          // 3 quality control
-  ['ice', 'fog', 'ice', 'fog', 'ice', 'ice', 'fog', 'ice'],                  // 4 freezing
-  ['ice', 'mote', 'ice', 'mote', 'ice', 'ice'],                              // 5 packaging
-  ['mote', 'ice', 'mote', 'ice', 'mote', 'ice', 'mote']                      // 6 distribution
-];
-
 const IMG = n => `assets/${n}-1600.webp`;
 const IMG_SM = n => `assets/${n}-900.webp`;
 
@@ -104,22 +93,6 @@ function buildStages() {
     fig.innerHTML = `<img src="${i < 2 ? IMG(s.img) : ''}" data-src="${IMG(s.img)}" data-src-sm="${IMG_SM(s.img)}" alt="">`;
     photos.appendChild(fig);
   });
-
-  // seven colour washes, cross-faded by stage
-  const bg = $('#stageBg');
-  bg.innerHTML = STAGES.map((_, i) => `<i class="bg-${i}" data-i="${i}"${i === 0 ? ' data-on="true"' : ''}></i>`).join('');
-
-  // static list for readers who ask for reduced motion
-  $('#stageFallback').innerHTML = STAGES.map((s, i) => `
-    <article>
-      <img src="${IMG_SM(s.img)}" alt="" loading="lazy">
-      <div>
-        <b>${pad(i)}</b>
-        <p class="fb-kicker">${s[lang].kicker}</p>
-        <h3>${s[lang].name}</h3>
-        <p>${s[lang].desc}</p>
-      </div>
-    </article>`).join('');
   const rail = $('#rail');
   rail.innerHTML = '';
   STAGES.forEach((s, i) => {
@@ -179,121 +152,12 @@ function paintStage(i, instant) {
   $('#stageDesc').textContent = s[lang].desc;
   $('#stageTemp').textContent = s[lang].temp;
   $$('#rail button').forEach(b => b.setAttribute('aria-current', +b.dataset.i === i ? 'true' : 'false'));
-  $('#pin').dataset.stage = i;
-  $$('#stageBg i').forEach(el => el.dataset.on = (+el.dataset.i === i) ? 'true' : 'false');
-  $('#thumbIndex').textContent = pad(i);
-  $('#thumbName').textContent = s[lang].name;
-  buildBits(i);
   if (!instant) { void copy.offsetWidth; copy.dataset.swap = 'true'; }
   const pre = $('#stagePhotos figure[data-i="' + (i + 1) + '"] img');
   if (pre && !pre.getAttribute('src')) pre.src = pre.dataset.src;
 }
 
-/* ---------------- the strawberry ---------------- */
-
-let targetP = 0;
-let bitEls = [];
-let berryApi = null;
-
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-function buildBits(i) {
-  const host = $('#berryBits');
-  if (!host) return;
-  const kinds = STAGE_BITS[i] || [];
-  host.innerHTML = '';
-  const rnd = mulberry32(9173 + i * 131);
-  kinds.forEach((kind, k) => {
-    const el = document.createElement('span');
-    el.className = 'bit bit-' + kind;
-    const size = kind === 'drop' ? 9 + rnd() * 21
-      : kind === 'leaf' ? 22 + rnd() * 34
-        : kind === 'ice' ? 16 + rnd() * 26
-          : kind === 'fog' ? 70 + rnd() * 90
-            : 6 + rnd() * 13;
-    el.style.width = size.toFixed(1) + 'px';
-    el.style.height = (kind === 'leaf' ? size * 0.9 : kind === 'drop' ? size * 1.3 : size).toFixed(1) + 'px';
-    el.dataset.ang = ((k / kinds.length) * 360 + rnd() * 42 - 21).toFixed(1);
-    el.dataset.rad = (0.34 + rnd() * 0.38).toFixed(3);
-    el.dataset.depth = (0.3 + rnd() * 1.0).toFixed(2);
-    el.dataset.phase = (rnd() * 6.283).toFixed(2);
-    el.dataset.spin = (rnd() * 46 - 23).toFixed(1);
-    el.dataset.on = 'false';
-    host.appendChild(el);
-  });
-  bitEls = $$('.bit', host);
-  if (berryApi) berryApi.reposition();
-  requestAnimationFrame(() => {
-    bitEls.forEach((el, k) => setTimeout(() => { el.dataset.on = 'true'; }, 40 + k * 35));
-  });
-}
-
-function initBerry() {
-  const journey = $('#journey');
-  const scene = $('#berryScene');
-  const berry = $('#berry');
-  const shadow = $('#berryShadow');
-  if (!scene || !berry || !journey) return;
-
-  let raf = 0, live = false, t0 = performance.now(), R = 320;
-  const cur = { p: 0 };
-
-  const measureR = () => { R = Math.max(120, scene.clientHeight * 0.34); };
-  measureR();
-  addEventListener('resize', measureR);
-
-  const place = t => {
-    const p = cur.p;
-    const d = p * 2 - 1;
-    const ry = d * 17;
-    const rx = -1.5 + Math.sin(t * 0.55) * 1.3;
-    const rz = d * 7.5 + Math.sin(t * 0.34) * 1.8;
-    const sc = 1 + 0.05 * Math.sin(Math.PI * p);
-    const bob = Math.sin(t * 0.9) * 5;
-    berry.style.transform = `translate3d(0,${bob.toFixed(2)}px,0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-    if (shadow) shadow.style.transform = `translate(-50%,-40%) scaleX(${(1 - Math.abs(ry) / 70).toFixed(3)})`;
-
-    for (let k = 0; k < bitEls.length; k++) {
-      const el = bitEls[k];
-      const a = (+el.dataset.ang) * Math.PI / 180;
-      const rad = +el.dataset.rad, dep = +el.dataset.depth, ph = +el.dataset.phase;
-      const x = Math.cos(a) * rad * R + d * dep * 26 + Math.sin(t * 0.5 + ph) * 9;
-      const y = Math.sin(a) * rad * R * 0.95 + d * dep * 34 + Math.cos(t * 0.42 + ph * 1.3) * 11;
-      const rot = (+el.dataset.spin) + Math.sin(t * 0.3 + ph) * 14;
-      el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px),calc(-50% + ${y.toFixed(1)}px),0) rotate(${rot.toFixed(1)}deg)`;
-    }
-  };
-
-  const loop = now => {
-    cur.p += (targetP - cur.p) * 0.085;
-    place((now - t0) / 1000);
-    raf = requestAnimationFrame(loop);
-  };
-
-  const start = () => {
-    if (live) return;
-    live = true; t0 = performance.now(); cur.p = targetP;
-    place(0);
-    raf = requestAnimationFrame(loop);
-  };
-  const stop = () => { if (!live) return; live = false; cancelAnimationFrame(raf); raf = 0; };
-
-  new IntersectionObserver(es => {
-    es.forEach(e => (e.isIntersecting ? start() : stop()));
-  }, { rootMargin: '25% 0px' }).observe(journey);
-
-  berryApi = { reposition: () => place((performance.now() - t0) / 1000) };
-}
-
 /* ---------------- journey scrub ---------------- */
-
 
 const journey = $('#journey');
 let journeyRange = 1;
@@ -301,7 +165,6 @@ let journeyRange = 1;
 function measure() {
   journeyRange = Math.max(1, journey.offsetHeight - innerHeight);
   const p = Math.min(1, Math.max(0, -journey.getBoundingClientRect().top / journeyRange));
-  targetP = p;
   $('#stageBar').style.width = (p * 100).toFixed(2) + '%';
   if (!reduced) {
     const i = Math.min(STAGES.length - 1, Math.floor(p * STAGES.length * 0.999));
@@ -570,7 +433,6 @@ function boot() {
   applyStatic();
   renderCopy();
   paintStage(0, true);
-  if (!reduced) initBerry();
   initScrub();
   initStrip();
   initObservers();

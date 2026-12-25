@@ -9,11 +9,9 @@ including commercially, no attribution required, no need to ask permission. Cred
 anyway so the client can see exactly what was used and replace it with his own photography.
 
 Files are cropped to 3:2 (hero 16:9) and exported as WebP at two widths (900 and 1600, hero 2000).
-The journey strawberry is cut off its white background with a script (`cutout.py`) and exported with transparency at 1400 and 760 px tall.
 
 | Where it appears | File | What the photo shows | Pexels page | Photographer |
 |---|---|---|---|---|
-| Journey hero: the one strawberry | `assets/berry-1400.webp`, `berry-760.webp` (cut out from the photo, transparent) | A single fresh strawberry with its stem, on a plain light background | https://www.pexels.com/photo/a-strawberry-on-white-surface-10150447/ | imsogabriel Studios |
 | Hero (top of page) | `assets/hero-2000.webp`, `hero-900.webp` | Strawberry plants in a sunlit field | https://www.pexels.com/photo/lush-strawberry-plants-in-sunlit-farm-field-39321182/ | Petra Reid |
 | Stage 01 — Agricultural sourcing | `assets/field-1600.webp`, `field-900.webp` | Close-up of strawberry plants with ripening fruit | https://www.pexels.com/photo/close-up-of-strawberry-plants-with-ripening-fruits-38833779/ | ShAnMuKh |
 | Stage 02 — Harvesting | `assets/harvest-1600.webp`, `harvest-900.webp` | Picked strawberries in buckets | https://www.pexels.com/photo/red-strawberries-in-buckets-12003835/ | Mark Stebnicki |
