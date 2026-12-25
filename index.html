@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAMOK FOODS — رحلة الفراولة المجمدة</title>
 <meta name="description" content="ديمو لموقع مُصدّر فراولة مجمدة (IQF): رحلة الفراولة من الحقل إلى الكونتينر في سبع مراحل.">
-<link rel="stylesheet" href="fonts.css?v=3">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="fonts.css?v=4">
+<link rel="stylesheet" href="styles.css?v=4">
+<link rel="icon" href="data:,">
 </head>
 <body>
 
@@ -78,9 +79,27 @@
 
   <!-- ============ JOURNEY (sticky, scroll + drag scrub) ============ -->
   <section class="journey" id="journey" aria-label="Strawberry journey">
-    <div class="pin" id="pin">
-      <div class="stage-photos" id="stagePhotos"></div>
-      <div class="stage-shade"></div>
+    <div class="pin" id="pin" data-stage="0">
+      <div class="stage-bg" id="stageBg" aria-hidden="true"></div>
+      <div class="stage-grain" aria-hidden="true"></div>
+
+      <!-- one strawberry, turning with the scroll -->
+      <div class="berry-scene" id="berryScene" aria-hidden="true">
+        <div class="berry-glow"></div>
+        <div class="berry-rig" id="berryRig">
+          <div class="berry" id="berry">
+            <img class="berry-img" id="berryImg" src="assets/berry-760.webp"
+                 srcset="assets/berry-760.webp 760w, assets/berry-1400.webp 1400w"
+                 sizes="(max-width:760px) 62vw, 34vw" width="680" height="1400" alt="">
+            <img class="berry-layer berry-wet" alt="" src="assets/berry-wet-760.webp"
+                 srcset="assets/berry-wet-760.webp 760w, assets/berry-wet-1400.webp 1400w" sizes="(max-width:760px) 62vw, 34vw">
+            <img class="berry-layer berry-frost" alt="" src="assets/berry-frost-760.webp"
+                 srcset="assets/berry-frost-760.webp 760w, assets/berry-frost-1400.webp 1400w" sizes="(max-width:760px) 62vw, 34vw">
+          </div>
+          <div class="berry-shadow" id="berryShadow"></div>
+        </div>
+        <div class="berry-bits" id="berryBits"></div>
+      </div>
 
       <div class="stage-copy">
         <div class="stage-index"><span id="stageNow">01</span><i></i><span id="stageTotal">07</span></div>
@@ -95,12 +114,20 @@
 
       <ol class="rail" id="rail" aria-label="Stages"></ol>
 
+      <figure class="stage-thumb" id="stageThumb">
+        <div class="stage-photos" id="stagePhotos"></div>
+        <figcaption><b id="thumbIndex">01</b><span id="thumbName"></span></figcaption>
+      </figure>
+
       <div class="stage-hint">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4" stroke="currentColor" stroke-width="1.2"/></svg>
         <span data-en="Drag to scrub" data-ar="اسحب تنقّل">اسحب تنقّل</span>
       </div>
 
       <div class="stage-progress"><i id="stageBar"></i></div>
+
+      <!-- shown only when the reader asks for reduced motion -->
+      <div class="stage-fallback" id="stageFallback"></div>
     </div>
   </section>
 
@@ -179,12 +206,12 @@
     <span class="foot-line"></span>
     <span data-en="Demo site built for a pitch" data-ar="موقع ديمو معمول لعرض">موقع ديمو معمول لعرض</span>
   </div>
-  <p class="foot-credits" data-en="Photography: free stock (Pexels licence), illustrative only — not Damok Foods' own product or facilities. 3D strawberry: CC0 model from tevy.dev, adapted. No company facts, certifications, volumes or prices are claimed anywhere on this page."
-     data-ar="الصور: صور مجانية (رخصة Pexels) للتوضيح فقط — مش منتجات أو مصانع Damok الحقيقية. مجسم الفراولة: موديل CC0 من tevy.dev بعد تعديل. مفيش أي حقائق عن الشركة أو شهادات أو كميات أو أسعار في الصفحة.">
-    الصور: صور مجانية (رخصة Pexels) للتوضيح فقط — مش منتجات أو مصانع Damok الحقيقية. مجسم الفراولة: موديل CC0 من tevy.dev بعد تعديل. مفيش أي حقائق عن الشركة أو شهادات أو كميات أو أسعار في الصفحة.
+  <p class="foot-credits" data-en="Photography: free stock (Pexels licence), illustrative only, not Damok Foods' own product or facilities. The strawberry in the journey is one Pexels photo by imsogabriel Studios, cut out and moved on scroll. No company facts, certifications, volumes or prices are claimed anywhere on this page."
+     data-ar="الصور: صور مجانية (رخصة Pexels) للتوضيح فقط، مش منتجات أو مصانع Damok الحقيقية. حبة الفراولة في الرحلة صورة من Pexels للمصور imsogabriel Studios، مقطوعة من الخلفية ومتحركة مع السكرول. مفيش أي حقائق عن الشركة أو شهادات أو كميات أو أسعار في الصفحة.">
+    الصور: صور مجانية (رخصة Pexels) للتوضيح فقط، مش منتجات أو مصانع Damok الحقيقية. حبة الفراولة في الرحلة صورة من Pexels للمصور imsogabriel Studios، مقطوعة من الخلفية ومتحركة مع السكرول. مفيش أي حقائق عن الشركة أو شهادات أو كميات أو أسعار في الصفحة.
   </p>
 </footer>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
